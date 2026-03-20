@@ -1,0 +1,27 @@
+# Default values for my-chart.
+# This is where we expose the "Knobs" to the user.
+
+backend:
+  replicaCount: 3
+  image:
+    repository: k8s-backend
+    tag: "v2"
+  service:
+    type: ClusterIP
+    port: 5000
+    nodePort: 30081
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: k8s-frontend
+    tag: "v3"
+  service:
+    type: NodePort
+    port: 80
+    nodePort: 30080
+
+postgres:
+  enabled: true
+  storage: 1Gi
+  password: "supersecret" # In real life, don't put this here!

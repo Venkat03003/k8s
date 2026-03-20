@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  labels:
+    app: backend
+spec:
+  replicas: 2 # Scale to 2 pods
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: k8s-backend:v1
+          imagePullPolicy: Never # Use local image
+          ports:
+            - containerPort: 5000
+          env:
+            - name: PORT
+              value: "5000"

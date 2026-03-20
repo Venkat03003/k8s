@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  type: NodePort # Internal only
+  selector:
+    app: backend
+  ports:
+    - port: 5000       # Service Port
+      targetPort: 5000 # Pod Port
+      nodePort: 30081  # Fixed port for learning (30000-32767)

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: backend-manual-pod
+  labels:
+    app: backend
+    type: manual
+spec:
+  containers:
+    - name: backend
+      image: k8s-backend:v1
+      imagePullPolicy: Never # Important for local Minikube without registry
+      ports:
+        - containerPort: 5000
